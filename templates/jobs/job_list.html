@@ -14,7 +14,7 @@
       {% for job in jobs %}
         <li>
           <a href="{% url 'job_detail' job.id %}">{{ job.description|truncatechars:40 }}</a>
-          — Rs. {{ job.agreed_wage }} — <strong>{{ job.get_status_display }}</strong>
+          — Rs. {{ job.agreed_wage }} — <span class="badge badge-{{ job.status }}">{{ job.get_status_display }}</span>
           <br>
           <small>Employer: {{ job.employer.username }} | Worker: {{ job.worker.username }}</small>
 
