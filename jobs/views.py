@@ -134,3 +134,15 @@ def job_agreement(request, job_id):
         id=job_id,
     )
     return render(request, 'jobs/agreement.html', {'job': job})
+
+@login_required
+@require_POST
+def cancel_job(request, pk):
+    job = get_object_or_404(Job, pk=pk, employer=request.user)
+
+    try:
+        job.move_to(Job.Status.CANCELLED)
+        messages.success(request, 'Job cancelled.')
+    except ValueError:
+        messages.error(request, 'This job can no longer be cancelled.')
+    return redirect('job_detail', job_id=job.pk)

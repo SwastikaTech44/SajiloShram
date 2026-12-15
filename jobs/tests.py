@@ -52,6 +52,57 @@ class RespondJobViewTests(TestCase):
         self.assertEqual(self.job.status, Job.Status.REQUESTED)
 
 
+class CancelJobViewTests(TestCase):
+    def setUp(self):
+        self.employer = make_user("emp", "employer")
+        self.worker = make_user("wrk", "worker")
+        self.job = make_job(self.employer, self.worker)
+        self.url = reverse("cancel_job", args=[self.job.pk])
+
+    def test_employer_can_cancel_a_requested_job(self):
+        self.client.force_login(self.employer)
+        self.client.post(self.url)
+        self.job.refresh_from_db()
+        self.assertEqual(self.job.status, Job.Status.CANCELLED)
+
+    def test_employer_can_cancel_an_accepted_job(self):
+        self.job.move_to(Job.Status.ACCEPTED)
+        self.client.force_login(self.employer)
+        self.client.post(self.url)
+        self.job.refresh_from_db()
+        self.assertEqual(self.job.status, Job.Status.CANCELLED)
+
+    def test_funded_job_cannot_be_cancelled(self):
+        self.job.status = Job.Status.FUNDED
+        self.job.save()
+        self.client.force_login(self.employer)
+        self.client.post(self.url)
+        self.job.refresh_from_db()
+        self.assertEqual(self.job.status, Job.Status.FUNDED)
+
+    def test_worker_cannot_cancel_the_job(self):
+        self.client.force_login(self.worker)
+        response = self.client.post(self.url)
+        self.job.refresh_from_db()
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(self.job.status, Job.Status.REQUESTED)
+
+    def test_other_employer_cannot_cancel_the_job(self):
+        stranger = make_user("stranger", "employer")
+        self.client.force_login(stranger)
+        response = self.client.post(self.url)
+        self.job.refresh_from_db()
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(self.job.status, Job.Status.REQUESTED)
+
+    def test_cancel_needs_a_post_request(self):
+        self.client.force_login(self.employer)
+        response = self.client.get(self.url)
+        self.job.refresh_from_db()
+        self.assertEqual(response.status_code, 405)
+        self.assertEqual(self.job.status, Job.Status.REQUESTED)
+
+
 class ReviewTests(TestCase):
     def setUp(self):
         self.employer = make_user("emp", "employer")

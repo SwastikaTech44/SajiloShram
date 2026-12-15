@@ -24,6 +24,17 @@
     <p><a href="{% url 'checkout' job.pk %}">Pay Rs. {{ job.agreed_wage }} into escrow</a></p>
   {% endif %}
 
+  {% if user == job.employer and job.status == 'requested' or user == job.employer and job.status == 'accepted' %}
+    <form method="post" action="{% url 'cancel_job' job.pk %}" onsubmit="return confirm('Cancel this job?');">
+      {% csrf_token %}
+      <button type="submit" class="btn" style="background:#C62828;">Cancel this job</button>
+    </form>
+  {% endif %}
+
+  {% if job.status == 'cancelled' %}
+    <p><em>This job was cancelled.</em></p>
+  {% endif %}
+
   {% if job.status == 'funded' %}
     <p><em>Payment is held in escrow until the work is done and confirmed.</em></p>
     {% if user == job.worker %}
