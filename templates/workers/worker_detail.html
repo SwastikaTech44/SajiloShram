@@ -43,7 +43,12 @@
   {% endif %}
 
   {% if user.is_authenticated and user.role == 'employer' %}
-    <p><a href="{% url 'request_hire' worker.pk %}">Hire this worker</a></p>
+    <p>
+      <a href="{% url 'request_hire' worker.pk %}"
+         style="display:block; background:#ED8936; color:#1A202C; text-align:center; padding:12px; border-radius:8px; font-weight:bold; text-decoration:none;">
+        Hire this worker
+      </a>
+    </p>
   {% endif %}
 
   <p><a href="{% url 'worker_list' %}">← Back to workers</a></p>
