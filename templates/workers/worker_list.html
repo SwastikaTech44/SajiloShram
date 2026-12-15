@@ -14,18 +14,17 @@
 <div class="card" style="margin-top:16px;">
   <h3>{{ workers|length }} worker{{ workers|length|pluralize }} found</h3>
   {% if workers %}
-    <ul>
-      {% for worker in workers %}
-        <li style="margin-bottom:12px;">
-          <a href="{% url 'worker_detail' worker.id %}"><strong>{{ worker.user.username }}</strong></a>
-          {% if worker.nid_status == 'verified' %}<span style="color:#1b5e20; font-weight:bold;">✓ Verified</span>{% endif %}
-          {% if worker.audio_intro %}🎤{% endif %}<br>
-          Rs. {{ worker.daily_rate }}/day<br>
-          {% if worker.municipality %}{{ worker.municipality }}, Ward {{ worker.ward_no }}<br>{% endif %}
-          {% for skill in worker.skills.all %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
-        </li>
-      {% endfor %}
-    </ul>
+    {% for worker in workers %}
+      <a href="{% url 'worker_detail' worker.id %}"
+         style="display:block; border:1px solid #CBD5E0; border-left:5px solid #ED8936; border-radius:8px; padding:12px; margin-bottom:12px; color:#1A202C; text-decoration:none; line-height:1.6;">
+        <strong style="color:#1A365D; font-size:1.1rem;">{{ worker.user.username }}</strong>
+        {% if worker.nid_status == 'verified' %}<span style="color:#1b5e20; font-weight:bold;">✓ Verified</span>{% endif %}
+        {% if worker.audio_intro %}🎤{% endif %}<br>
+        <strong>Rs. {{ worker.daily_rate }}/day</strong><br>
+        {% if worker.municipality %}{{ worker.municipality }}, Ward {{ worker.ward_no }}<br>{% endif %}
+        {% for skill in worker.skills.all %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+      </a>
+    {% endfor %}
   {% else %}
     <p>No workers match your search. Try removing a filter.</p>
   {% endif %}
