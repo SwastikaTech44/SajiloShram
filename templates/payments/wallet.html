@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}My Wallet{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>My wallet</h2>
+  <p>Balance: <strong>Rs. {% if wallet %}{{ wallet.balance }}{% else %}0{% endif %}</strong></p>
+  <p><em>Demonstration wallet. No real money is paid out.</em></p>
+
+  <h3>Payments received</h3>
+  {% if payments %}
+    <div style="overflow-x:auto;">
+      <table style="width:100%; border-collapse:collapse;">
+        <tr style="text-align:left; border-bottom:2px solid #CBD5E0;">
+          <th style="padding:8px;">Date</th>
+          <th style="padding:8px;">Job</th>
+          <th style="padding:8px;">Employer</th>
+          <th style="padding:8px; text-align:right;">Amount</th>
+        </tr>
+        {% for payment in payments %}
+          <tr style="border-bottom:1px solid #E2E8F0;">
+            <td style="padding:8px;">{{ payment.created_at|date:"j M Y" }}</td>
+            <td style="padding:8px;"><a href="{% url 'job_detail' payment.job_id %}">{{ payment.job.description|truncatechars:40 }}</a></td>
+            <td style="padding:8px;">{{ payment.job.employer.username }}</td>
+            <td style="padding:8px; text-align:right;"><strong>Rs. {{ payment.amount }}</strong></td>
+          </tr>
+        {% endfor %}
+      </table>
+    </div>
+  {% else %}
+    <p><em>No payments yet. When an employer confirms your finished work, the payment appears here.</em></p>
+  {% endif %}
+
+  <p><a href="{% url 'dashboard' %}">← Back to dashboard</a></p>
+</div>
+{% endblock %}

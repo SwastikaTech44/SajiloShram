@@ -10,7 +10,7 @@ from django.urls import reverse
 from jobs.models import Job
 
 from . import esewa
-from .models import Transaction
+from .models import Transaction, Wallet
 from .services import (
     PaymentError,
     confirm_escrow_payment,
@@ -141,3 +141,21 @@ def confirm_release(request, job_id):
     except PaymentError as exc:
         messages.error(request, str(exc))
     return redirect("job_detail", job_id=job.pk)
+
+@login_required
+def wallet_history(request):
+    if request.user.role != 'worker':
+        messages.error(request, 'Only workers have a wallet.')
+        return redirect('dashboard')
+
+    wallet = Wallet.objects.filter(user=request.user).first()
+    payments = (
+        Transaction.objects.filter(
+            job__worker=request.user,
+            transaction_type=Transaction.TransactionType.RELEASE,
+            status=Transaction.Status.COMPLETED,
+        )
+        .select_related('job', 'job__employer')
+        .order_by('-created_at')
+    )
+    return render(request, 'payments/wallet.html', {'wallet': wallet, 'payments': payments})

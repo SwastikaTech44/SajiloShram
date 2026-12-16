@@ -7,12 +7,22 @@
   {% if user.role == 'worker' %}
     <p><a href="{% url 'edit_profile' %}">Edit my profile</a></p>
     <p><a href="{% url 'record_intro' %}">🎤 Record my voice intro</a></p>
-    <p><a href="{% url 'job_list' %}">Job requests for me</a></p>
+    <p>
+      <a href="{% url 'job_list' %}">Job requests for me</a>
+      {% if pending_requests %}
+        <span style="background:#ED8936; color:#1A202C; font-weight:bold; padding:2px 10px; border-radius:999px; margin-left:6px;">
+          {{ pending_requests }} new
+        </span>
+      {% endif %}
+    </p>
     {% if user.worker_profile %}
       <p>Daily rate: Rs. {{ user.worker_profile.daily_rate }}</p>
       <p>Ward: {{ user.worker_profile.ward_no }}</p>
     {% endif %}
-    <p>Wallet balance: <strong>Rs. {{ user.wallet.balance|default:0 }}</strong></p>
+    <p>
+      Wallet balance: <strong>Rs. {{ user.wallet.balance|default:0 }}</strong>
+      · <a href="{% url 'wallet' %}">View payment history</a>
+    </p>
 
     <p>NID:
       <a href="{% url 'verify_nid' %}">

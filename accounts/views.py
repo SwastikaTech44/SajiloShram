@@ -1,6 +1,9 @@
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
+
+from jobs.models import Job
+
 from .forms import RegisterForm
 
 def register(request):
@@ -17,4 +20,10 @@ def register(request):
 
 @login_required
 def dashboard(request):
-    return render(request, 'accounts/dashboard.html')
+    pending_requests = 0
+    if request.user.role == 'worker':
+        pending_requests = Job.objects.filter(
+            worker=request.user,
+            status=Job.Status.REQUESTED,
+        ).count()
+    return render(request, 'accounts/dashboard.html', {'pending_requests': pending_requests})

@@ -10,4 +10,5 @@ urlpatterns = [
     path('payments/esewa/failure/', views.esewa_failure, name='esewa_failure'),
     path('payments/work-done/<int:job_id>/', views.work_done, name='work_done'),
     path('payments/confirm/<int:job_id>/', views.confirm_release, name='confirm_release'),
+    path('payments/wallet/', views.wallet_history, name='wallet'),
 ]
