@@ -44,6 +44,7 @@ class WorkerProfile(models.Model):
         validators=[MinValueValidator(1), MaxValueValidator(33)]
     )
     is_available = models.BooleanField(default=True)
+    profile_photo = models.ImageField(upload_to='profile_photos/', blank=True, null=True)  # NEW
     audio_intro = models.FileField(upload_to='audio_intros/', blank=True, null=True)
     nid_number = models.CharField(max_length=20, blank=True)
     nid_photo = models.ImageField(upload_to='nid_photos/', blank=True, null=True)

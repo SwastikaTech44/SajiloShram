@@ -16,13 +16,23 @@
   {% if workers %}
     {% for worker in workers %}
       <a href="{% url 'worker_detail' worker.id %}"
-         style="display:block; border:1px solid #CBD5E0; border-left:5px solid #ED8936; border-radius:8px; padding:12px; margin-bottom:12px; color:#1A202C; text-decoration:none; line-height:1.6;">
-        <strong style="color:#1A365D; font-size:1.1rem;">{{ worker.user.username }}</strong>
-        {% if worker.nid_status == 'verified' %}<span style="color:#1b5e20; font-weight:bold;">✓ Verified</span>{% endif %}
-        {% if worker.audio_intro %}🎤{% endif %}<br>
-        <strong>Rs. {{ worker.daily_rate }}/day</strong><br>
-        {% if worker.municipality %}{{ worker.municipality }}, Ward {{ worker.ward_no }}<br>{% endif %}
-        {% for skill in worker.skills.all %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+         style="display:flex; gap:12px; align-items:center; border:1px solid #CBD5E0; border-left:5px solid #ED8936; border-radius:8px; padding:12px; margin-bottom:12px; color:#1A202C; text-decoration:none; line-height:1.6;">
+        {% if worker.profile_photo %}
+          <img src="{{ worker.profile_photo.url }}" alt=""
+               style="width:64px; height:64px; object-fit:cover; border-radius:50%; flex-shrink:0;">
+        {% else %}
+          <div style="width:64px; height:64px; border-radius:50%; background:#1A365D; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.4rem; flex-shrink:0;">
+            {{ worker.user.username|slice:":1"|upper }}
+          </div>
+        {% endif %}
+        <div>
+          <strong style="color:#1A365D; font-size:1.1rem;">{{ worker.user.username }}</strong>
+          {% if worker.nid_status == 'verified' %}<span style="color:#1b5e20; font-weight:bold;">✓ Verified</span>{% endif %}
+          {% if worker.audio_intro %}🎤{% endif %}<br>
+          <strong>Rs. {{ worker.daily_rate }}/day</strong><br>
+          {% if worker.municipality %}{{ worker.municipality }}, Ward {{ worker.ward_no }}<br>{% endif %}
+          {% for skill in worker.skills.all %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        </div>
       </a>
     {% endfor %}
   {% else %}

@@ -2,17 +2,24 @@ from django import forms
 from django.core.files.uploadedfile import UploadedFile
 from .models import WorkerProfile
 
+NID_LENGTH = 10
+MAX_PHOTO_MB = 2
+
 
 class WorkerProfileForm(forms.ModelForm):
     class Meta:
         model = WorkerProfile
-        fields = ('skills', 'daily_rate', 'municipality', 'ward_no', 'nid_number', 'nid_photo')
+        fields = ('profile_photo', 'skills', 'daily_rate', 'municipality', 'ward_no', 'nid_number', 'nid_photo')
         widgets = {
             'skills': forms.CheckboxSelectMultiple(),
+            'profile_photo': forms.FileInput(attrs={'accept': 'image/*'}),
         }
 
-NID_LENGTH = 10
-MAX_PHOTO_MB = 2
+    def clean_profile_photo(self):
+        photo = self.cleaned_data.get('profile_photo')
+        if photo and hasattr(photo, 'size') and photo.size > MAX_PHOTO_MB * 1024 * 1024:
+            raise forms.ValidationError(f"The photo must be smaller than {MAX_PHOTO_MB} MB.")
+        return photo
 
 
 class NIDSubmissionForm(forms.ModelForm):

@@ -2,6 +2,10 @@
 {% block title %}Worker Profile{% endblock %}
 {% block content %}
 <div class="card">
+  {% if worker.profile_photo %}
+    <img src="{{ worker.profile_photo.url }}" alt="Photo of {{ worker.user.username }}"
+         style="width:120px; height:120px; object-fit:cover; border-radius:50%; border:3px solid #ED8936; display:block; margin-bottom:12px;">
+  {% endif %}
   <h2>{{ worker.user.username }}</h2>
   <p>Daily rate: Rs. {{ worker.daily_rate }}</p>
   {% if worker.municipality %}<p>Location: {{ worker.municipality }}, Ward {{ worker.ward_no }}</p>{% endif %}
