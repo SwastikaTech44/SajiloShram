@@ -9,7 +9,10 @@ MAX_PHOTO_MB = 2
 class WorkerProfileForm(forms.ModelForm):
     class Meta:
         model = WorkerProfile
-        fields = ('profile_photo', 'skills', 'daily_rate', 'municipality', 'ward_no', 'nid_number', 'nid_photo')
+        fields = ('profile_photo', 'is_available', 'skills', 'daily_rate', 'municipality', 'ward_no', 'nid_number', 'nid_photo')
+        labels = {
+            'is_available': 'Available for work',
+        }
         widgets = {
             'skills': forms.CheckboxSelectMultiple(),
             'profile_photo': forms.FileInput(attrs={'accept': 'image/*'}),

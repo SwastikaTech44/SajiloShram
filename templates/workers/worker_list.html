@@ -29,6 +29,12 @@
           <strong style="color:#1A365D; font-size:1.1rem;">{{ worker.user.username }}</strong>
           {% if worker.nid_status == 'verified' %}<span style="color:#1b5e20; font-weight:bold;">✓ Verified</span>{% endif %}
           {% if worker.audio_intro %}🎤{% endif %}<br>
+          {# NEW: availability tag #}
+          {% if worker.is_available %}
+            <span style="background:#E6F4EA; color:#1b5e20; font-size:0.8rem; font-weight:bold; padding:1px 8px; border-radius:999px;">● Available</span>
+          {% else %}
+            <span style="background:#EDF2F7; color:#4A5568; font-size:0.8rem; font-weight:bold; padding:1px 8px; border-radius:999px;">● Unavailable</span>
+          {% endif %}<br>
           <strong>Rs. {{ worker.daily_rate }}/day</strong><br>
           {% if worker.municipality %}{{ worker.municipality }}, Ward {{ worker.ward_no }}<br>{% endif %}
           {% for skill in worker.skills.all %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
