@@ -1,13 +1,49 @@
 {% extends 'base.html' %}
 {% block title %}Login{% endblock %}
 {% block content %}
-<div class="card">
-  <h2>Login</h2>
-  <form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button class="btn" type="submit">Login</button>
-  </form>
-  <p>New here? <a href="{% url 'register' %}">Create account</a></p>
+<style>
+  .login-card { padding: 0; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+  .login-form { padding: 40px; }
+  .login-art { background: linear-gradient(160deg, #1A365D 0%, #12253F 100%); color: #fff; padding: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .login-art h3 { color: #fff; margin: 18px 0 6px; font-size: 24px; }
+  .login-art p { margin: 4px 0; color: #E2E8F0; line-height: 1.5; }
+  .login-art .nepali { color: #ED8936; font-size: 20px; margin-bottom: 10px; }
+  .login-art svg { width: 100%; max-width: 340px; height: auto; }
+  @media (max-width: 800px) {
+    .login-card { grid-template-columns: 1fr; }
+    .login-art { display: none; }
+    .login-form { padding: 24px; }
+  }
+</style>
+
+<div class="card login-card">
+  <div class="login-form">
+    <h2>Login</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Login</button>
+    </form>
+    <p>New here? <a href="{% url 'register' %}">Create account</a></p>
+  </div>
+
+  <div class="login-art" aria-hidden="true">
+    <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="160" cy="110" r="100" fill="rgba(255,255,255,0.08)"/>
+      <path d="M160 30 L215 50 V105 C215 140 192 162 160 175 C128 162 105 140 105 105 V50 Z" fill="#ED8936"/>
+      <polyline points="132,102 152,122 190,80" fill="none" stroke="#1A365D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="50" cy="150" r="16" fill="#fff"/>
+      <path d="M34 146 A16 16 0 0 1 66 146 Z" fill="#ED8936"/>
+      <path d="M22 205 C22 178 78 178 78 205 Z" fill="#fff"/>
+      <circle cx="270" cy="150" r="16" fill="#CBD5E0"/>
+      <path d="M242 205 C242 178 298 178 298 205 Z" fill="#CBD5E0"/>
+      <circle cx="140" cy="212" r="9" fill="#ED8936"/>
+      <circle cx="160" cy="212" r="9" fill="#ED8936"/>
+      <circle cx="180" cy="212" r="9" fill="#ED8936"/>
+    </svg>
+    <h3>Trusted local workers</h3>
+    <p class="nepali">आफ्नै वडामा, भरपर्दो कामदार।</p>
+    <p>Hire verified workers near you. Your payment stays protected until the work is done.</p>
+  </div>
 </div>
 {% endblock %}

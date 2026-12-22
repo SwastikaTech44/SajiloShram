@@ -1,42 +1,119 @@
 {% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
 {% block content %}
-<div class="card">
-  <h2>Namaste, {{ user.username }}!</h2>
-  <p>You are logged in as a <strong>{{ user.get_role_display }}</strong>.</p>
+<style>
+  .dash-hero { background: linear-gradient(135deg, #1A365D 0%, #12253F 100%); color: #fff; border-radius: 12px; border-top: 4px solid #ED8936; padding: 28px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .dash-hero h2 { color: #fff; margin: 0 0 6px; font-size: 28px; }
+  .dash-hero p { margin: 4px 0; color: #E2E8F0; }
+  .dash-avatar { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid #ED8936; flex-shrink: 0; }
+  .dash-initial { width: 84px; height: 84px; border-radius: 50%; background: #ED8936; color: #1A202C; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; flex-shrink: 0; }
+  .dash-chips { margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .dash-chip { background: rgba(255,255,255,0.15); color: #fff; font-size: 14px; font-weight: bold; padding: 4px 12px; border-radius: 999px; }
+  main a.dash-cta { display: inline-block; margin-top: 12px; background: #ED8936; color: #1A202C; padding: 12px 22px; border-radius: 8px; font-weight: bold; text-decoration: none; }
+  main a.dash-cta:hover { background: #D4721F; }
 
-  {% if user.role == 'worker' %}
-    <p><a href="{% url 'edit_profile' %}">Edit my profile</a></p>
-    <p><a href="{% url 'record_intro' %}">🎤 Record my voice intro</a></p>
-    <p>
-      <a href="{% url 'job_list' %}">Job requests for me</a>
-      {% if pending_requests %}
-        <span style="background:#ED8936; color:#1A202C; font-weight:bold; padding:2px 10px; border-radius:999px; margin-left:6px;">
-          {{ pending_requests }} new
-        </span>
+  .dash-heading { margin: 28px 0 12px; }
+  .dash-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; }
+  main a.dash-stat { background: #fff; border-top: 4px solid #1A365D; border-radius: 10px; padding: 18px; text-align: center; text-decoration: none; color: #4A5568; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  main a.dash-stat:hover { box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+  main a.dash-stat.attn { border-top-color: #ED8936; }
+  .dash-num { display: block; font-size: 32px; font-weight: bold; color: #1A365D; }
+  main a.dash-stat.attn .dash-num { color: #D4721F; }
+
+  .dash-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  main a.dash-tile { background: #fff; border-left: 5px solid #ED8936; border-radius: 10px; padding: 18px; display: flex; gap: 14px; align-items: center; text-decoration: none; color: #1F2937; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  main a.dash-tile:hover { box-shadow: 0 3px 10px rgba(0,0,0,.2); }
+  .dash-icon { font-size: 30px; flex-shrink: 0; }
+  .dash-tile strong { display: block; color: #1A365D; font-size: 17px; }
+  .dash-tile small { color: #4A5568; font-size: 14px; }
+  .dash-pill { background: #ED8936; color: #1A202C; font-weight: bold; font-size: 13px; padding: 2px 10px; border-radius: 999px; margin-left: 6px; }
+</style>
+
+<div class="dash-hero">
+  {% if user.role == 'worker' and user.worker_profile.profile_photo %}
+    <img class="dash-avatar" src="{{ user.worker_profile.profile_photo.url }}" alt="Your photo">
+  {% else %}
+    <div class="dash-initial">{{ user.username|slice:":1"|upper }}</div>
+  {% endif %}
+  <div>
+    <h2>Namaste, {{ user.username }}!</h2>
+    {% if user.role == 'worker' %}
+      <p>Welcome back. Keep your profile up to date so employers can find you.</p>
+      {% if user.worker_profile %}
+        <div class="dash-chips">
+          <span class="dash-chip">{% if user.worker_profile.is_available %}● Available for work{% else %}● Not available right now{% endif %}</span>
+          <span class="dash-chip">{% if user.worker_profile.nid_status == 'verified' %}✓ NID verified{% else %}NID not verified{% endif %}</span>
+          {% with summary=user.worker_profile.rating_summary %}
+            {% if summary.count %}
+              <span class="dash-chip">★ {{ summary.average|floatformat:1 }}/5 ({{ summary.count }} review{{ summary.count|pluralize }})</span>
+            {% endif %}
+          {% endwith %}
+        </div>
       {% endif %}
-    </p>
-    {% if user.worker_profile %}
-      <p>Daily rate: Rs. {{ user.worker_profile.daily_rate }}</p>
-      <p>Ward: {{ user.worker_profile.ward_no }}</p>
+    {% else %}
+      <p>Find a trusted worker near you. Your payment stays protected until the work is done.</p>
+      <a class="dash-cta" href="{% url 'worker_list' %}">Find workers</a>
     {% endif %}
-    <p>
-      Wallet balance: <strong>Rs. {{ user.wallet.balance|default:0 }}</strong>
-      · <a href="{% url 'wallet' %}">View payment history</a>
-    </p>
+  </div>
+</div>
 
-    <p>NID:
-      <a href="{% url 'verify_nid' %}">
+<h3 class="dash-heading">Your jobs at a glance</h3>
+<div class="dash-stats">
+  {% if user.role == 'worker' %}
+    <a class="dash-stat {% if stats.requested %}attn{% endif %}" href="{% url 'job_list' %}?status=requested"><span class="dash-num">{{ stats.requested }}</span>New requests</a>
+    <a class="dash-stat" href="{% url 'job_list' %}?status=active"><span class="dash-num">{{ stats.active }}</span>Jobs in progress</a>
+    <a class="dash-stat" href="{% url 'job_list' %}?status=completed"><span class="dash-num">{{ stats.completed }}</span>Completed jobs</a>
+    <a class="dash-stat" href="{% url 'wallet' %}"><span class="dash-num">Rs. {{ user.wallet.balance|default:0 }}</span>Wallet balance</a>
+  {% else %}
+    <a class="dash-stat" href="{% url 'job_list' %}?status=requested"><span class="dash-num">{{ stats.requested }}</span>Waiting for reply</a>
+    <a class="dash-stat {% if stats.accepted %}attn{% endif %}" href="{% url 'job_list' %}?status=accepted"><span class="dash-num">{{ stats.accepted }}</span>Ready to pay</a>
+    <a class="dash-stat" href="{% url 'job_list' %}?status=funded"><span class="dash-num">{{ stats.funded }}</span>Work in progress</a>
+    <a class="dash-stat {% if stats.work_done %}attn{% endif %}" href="{% url 'job_list' %}?status=work_done"><span class="dash-num">{{ stats.work_done }}</span>To confirm</a>
+    <a class="dash-stat" href="{% url 'job_list' %}?status=completed"><span class="dash-num">{{ stats.completed }}</span>Completed</a>
+  {% endif %}
+</div>
+
+<h3 class="dash-heading">What would you like to do?</h3>
+<div class="dash-tiles">
+  {% if user.role == 'worker' %}
+    <a class="dash-tile" href="{% url 'job_list' %}">
+      <span class="dash-icon">📋</span>
+      <span><strong>Job requests{% if stats.requested %}<span class="dash-pill">{{ stats.requested }} new</span>{% endif %}</strong><small>Accept or decline hire requests</small></span>
+    </a>
+    <a class="dash-tile" href="{% url 'edit_profile' %}">
+      <span class="dash-icon">👤</span>
+      <span><strong>Edit my profile</strong><small>Photo, skills, daily rate and availability</small></span>
+    </a>
+    <a class="dash-tile" href="{% url 'record_intro' %}">
+      <span class="dash-icon">🎤</span>
+      <span><strong>Record voice intro</strong><small>Let employers hear you</small></span>
+    </a>
+    <a class="dash-tile" href="{% url 'wallet' %}">
+      <span class="dash-icon">💰</span>
+      <span><strong>Wallet history</strong><small>See the payments you received</small></span>
+    </a>
+    <a class="dash-tile" href="{% url 'verify_nid' %}">
+      <span class="dash-icon">🪪</span>
+      <span><strong>NID verification</strong><small>
         {% if user.worker_profile.nid_status == 'verified' %}✓ Verified
         {% elif user.worker_profile.nid_status == 'rejected' %}Rejected, submit again
         {% elif user.worker_profile.nid_number %}Under review
         {% else %}Verify my NID{% endif %}
-      </a>
-    </p>
-
+      </small></span>
+    </a>
   {% else %}
-    <p><a href="{% url 'worker_list' %}">Browse workers</a></p>
-    <p><a href="{% url 'create_job' %}">+ Post a new job</a></p>
-    <p><a href="{% url 'job_list' %}">My posted jobs</a></p>
+    <a class="dash-tile" href="{% url 'worker_list' %}">
+      <span class="dash-icon">🔍</span>
+      <span><strong>Find workers</strong><small>Search by district, ward and skill</small></span>
+    </a>
+    <a class="dash-tile" href="{% url 'create_job' %}">
+      <span class="dash-icon">➕</span>
+      <span><strong>Post a new job</strong><small>Send a job request to a worker</small></span>
+    </a>
+    <a class="dash-tile" href="{% url 'job_list' %}">
+      <span class="dash-icon">📋</span>
+      <span><strong>My posted jobs</strong><small>Pay, confirm work and leave reviews</small></span>
+    </a>
   {% endif %}
 </div>
 {% endblock %}

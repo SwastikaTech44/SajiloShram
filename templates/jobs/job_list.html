@@ -1,7 +1,20 @@
 {% extends 'base.html' %}
 {% block title %}My Jobs{% endblock %}
 {% block content %}
-<div class="card">
+<style>
+  .job-page { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
+  .job-row { border: 1px solid #CBD5E0; border-left: 5px solid #ED8936; border-radius: 8px; padding: 16px 18px; margin-bottom: 14px; background: #fff; }
+  .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .job-title { font-size: 19px; font-weight: 600; color: #1A365D; text-decoration: none; line-height: 1.4; }
+  .job-title:hover { text-decoration: underline; }
+  .job-wage { font-size: 17px; font-weight: 600; color: #1F2937; margin: 6px 0 2px; }
+  .job-meta { font-size: 15px; color: #4A5568; }
+  .job-actions { margin-top: 10px; }
+  main a.job-pay { display: inline-block; background: #ED8936; color: #1A202C; font-weight: 600; padding: 9px 18px; border-radius: 8px; text-decoration: none; }
+  main a.job-pay:hover { background: #D4721F; }
+</style>
+
+<div class="card job-page">
   {% if user.role == 'worker' %}
     <h2>Job requests for me</h2>
   {% else %}
@@ -9,31 +22,50 @@
     <p><a href="{% url 'create_job' %}">+ Post a new job</a></p>
   {% endif %}
 
+  {% if status_filter %}
+    <p>
+      <span class="badge badge-accepted" style="font-size:15px; padding:5px 14px;">
+        Showing:
+        {% if status_filter == 'requested' %}Waiting for a reply
+        {% elif status_filter == 'accepted' %}Ready to pay
+        {% elif status_filter == 'funded' %}Work in progress
+        {% elif status_filter == 'work_done' %}Waiting for your confirmation
+        {% elif status_filter == 'completed' %}Completed jobs
+        {% elif status_filter == 'active' %}Jobs in progress
+        {% endif %}
+      </span>
+      <a href="{% url 'job_list' %}" style="margin-left:10px;">Show all jobs</a>
+    </p>
+  {% endif %}
+
   {% if jobs %}
-    <ul>
-      {% for job in jobs %}
-        <li>
-          <a href="{% url 'job_detail' job.id %}">{{ job.description|truncatechars:40 }}</a>
-          — Rs. {{ job.agreed_wage }} — <span class="badge badge-{{ job.status }}">{{ job.get_status_display }}</span>
-          <br>
-          <small>Employer: {{ job.employer.username }} | Worker: {{ job.worker.username }}</small>
+    {% for job in jobs %}
+      <div class="job-row">
+        <div class="job-top">
+          <a class="job-title" href="{% url 'job_detail' job.id %}">{{ job.description|truncatechars:60 }}</a>
+          <span class="badge badge-{{ job.status }}">{{ job.get_status_display }}</span>
+        </div>
+        <div class="job-wage">Rs. {{ job.agreed_wage }}</div>
+        <div class="job-meta">Employer: {{ job.employer.username }} &nbsp;|&nbsp; Worker: {{ job.worker.username }}</div>
 
-          {% if user == job.worker and job.status == 'requested' %}
-            <form method="post" action="{% url 'respond_job' job.pk %}">
-              {% csrf_token %}
-              <button name="action" value="accept">Accept</button>
-              <button name="action" value="decline">Decline</button>
-            </form>
-          {% endif %}
+        {% if user == job.worker and job.status == 'requested' %}
+          <form class="job-actions" method="post" action="{% url 'respond_job' job.pk %}">
+            {% csrf_token %}
+            <button name="action" value="accept">Accept</button>
+            <button name="action" value="decline">Decline</button>
+          </form>
+        {% endif %}
 
-          {% if user == job.employer and job.status == 'accepted' %}
-            <p><a href="{% url 'checkout' job.pk %}">Pay Rs. {{ job.agreed_wage }} into escrow</a></p>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
+        {% if user == job.employer and job.status == 'accepted' %}
+          <div class="job-actions"><a class="job-pay" href="{% url 'checkout' job.pk %}">Pay Rs. {{ job.agreed_wage }} into escrow</a></div>
+        {% endif %}
+      </div>
+    {% endfor %}
   {% else %}
-    {% if user.role == 'worker' %}
+    {% if status_filter %}
+      <p><em>No jobs in this group right now.</em></p>
+      <p><a href="{% url 'job_list' %}">← Show all jobs</a></p>
+    {% elif user.role == 'worker' %}
       <p>No job requests yet.</p>
     {% else %}
       <p>No jobs posted yet.</p>

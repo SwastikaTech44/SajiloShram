@@ -11,6 +11,14 @@ from django.db import IntegrityError, transaction
 from .forms import JobForm, HireRequestForm, ReviewForm
 from .models import Job, Review
 
+JOB_FILTERS = {
+    'requested': [Job.Status.REQUESTED],
+    'accepted': [Job.Status.ACCEPTED],
+    'funded': [Job.Status.FUNDED],
+    'work_done': [Job.Status.WORK_DONE],
+    'completed': [Job.Status.COMPLETED],
+    'active': [Job.Status.ACCEPTED, Job.Status.FUNDED, Job.Status.WORK_DONE],
+}
 
 @login_required
 def create_job(request):
@@ -30,15 +38,20 @@ def create_job(request):
     return render(request, 'jobs/create_job.html', {'form': form})
 
 
-@login_required
 def job_list(request):
     if request.user.role == 'worker':
         jobs = Job.objects.filter(worker=request.user)
     else:
         jobs = Job.objects.filter(employer=request.user)
-    jobs = jobs.select_related('employer', 'worker').order_by('-created_at')
-    return render(request, 'jobs/job_list.html', {'jobs': jobs})
 
+    status_filter = request.GET.get('status', '')
+    if status_filter in JOB_FILTERS:
+        jobs = jobs.filter(status__in=JOB_FILTERS[status_filter])
+    else:
+        status_filter = ''
+
+    jobs = jobs.select_related('employer', 'worker').order_by('-created_at')
+    return render(request, 'jobs/job_list.html', {'jobs': jobs, 'status_filter': status_filter})
 
 @login_required
 def job_detail(request, job_id):
