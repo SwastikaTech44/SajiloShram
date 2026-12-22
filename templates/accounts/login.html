@@ -9,6 +9,10 @@
   .login-art p { margin: 4px 0; color: #E2E8F0; line-height: 1.5; }
   .login-art .nepali { color: #ED8936; font-size: 20px; margin-bottom: 10px; }
   .login-art svg { width: 100%; max-width: 340px; height: auto; }
+  .role-choice { display: flex; gap: 12px; margin: 0 0 18px; padding: 0; border: 0; }
+  .role-choice legend { margin-bottom: 8px; font-weight: 600; }
+  .role-choice label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border: 2px solid #CBD5E0; border-radius: 8px; cursor: pointer; }
+  .role-choice input { width: auto; margin: 0; }
   @media (max-width: 800px) {
     .login-card { grid-template-columns: 1fr; }
     .login-art { display: none; }
@@ -21,7 +25,17 @@
     <h2>Login</h2>
     <form method="post">
       {% csrf_token %}
-      {{ form.as_p }}
+      
+      {{ form.non_field_errors }}
+      <fieldset class="role-choice">
+        <legend>Login as</legend>
+        {% for radio in form.role %}
+          <label>{{ radio.tag }} {{ radio.choice_label }}</label>
+        {% endfor %}
+      </fieldset>
+      <p>{{ form.username.label_tag }} {{ form.username }}</p>
+      <p>{{ form.password.label_tag }} {{ form.password }}</p>
+
       <button class="btn" type="submit">Login</button>
     </form>
     <p>New here? <a href="{% url 'register' %}">Create account</a></p>
