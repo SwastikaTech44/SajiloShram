@@ -13,6 +13,19 @@ class User(AbstractUser):
     role = models.CharField(max_length=10, choices=Role.choices, default=Role.EMPLOYER)
     phone = models.CharField(max_length=15, unique=True)
 
+    class ApprovalStatus(models.TextChoices):
+        PENDING = 'pending', 'Pending'
+        APPROVED = 'approved', 'Approved'
+        REJECTED = 'rejected', 'Rejected'
+
+    nid_number = models.CharField(max_length=20, unique=True, null=True, blank=True)
+    nid_photo = models.ImageField(upload_to='nid_photos/', null=True, blank=True)
+    approval_status = models.CharField(
+        max_length=10,
+        choices=ApprovalStatus.choices,
+        default=ApprovalStatus.PENDING,
+    )
+
     REQUIRED_FIELDS = ['email', 'phone']
 
     def __str__(self):
