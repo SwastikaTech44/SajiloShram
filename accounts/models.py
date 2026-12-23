@@ -23,7 +23,7 @@ class User(AbstractUser):
     approval_status = models.CharField(
         max_length=10,
         choices=ApprovalStatus.choices,
-        default=ApprovalStatus.PENDING,
+        default=ApprovalStatus.APPROVED,
     )
 
     REQUIRED_FIELDS = ['email', 'phone']

@@ -9,7 +9,7 @@ from .forms import RegisterForm
 
 def register(request):
     if request.method == 'POST':
-        form = RegisterForm(request.POST)
+        form = RegisterForm(request.POST, request.FILES)
         if form.is_valid():
             user = form.save()
             login(request, user)
@@ -34,3 +34,9 @@ def dashboard(request):
     )
     stats['active'] = stats['accepted'] + stats['funded'] + stats['work_done']
     return render(request, 'accounts/dashboard.html', {'stats': stats})
+
+@login_required
+def waiting(request):
+    if request.user.approval_status == 'approved':
+        return redirect('dashboard')
+    return render(request, 'accounts/waiting.html')

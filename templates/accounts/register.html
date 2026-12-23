@@ -19,7 +19,8 @@
 <div class="card reg-card">
   <div class="reg-form">
     <h2>Create account</h2>
-    <form method="post">
+    <p><em>Demo only: use a made-up NID and a sample image.</em></p>
+    <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
       {{ form.as_p }}
       <button class="btn" type="submit">Register</button>
