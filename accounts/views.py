@@ -5,7 +5,7 @@ from django.shortcuts import render, redirect
 
 from jobs.models import Job
 
-from .forms import RegisterForm
+from .forms import RegisterForm, ProfilePhotoForm
 
 def register(request):
     if request.method == 'POST':
@@ -40,3 +40,15 @@ def waiting(request):
     if request.user.approval_status == 'approved':
         return redirect('dashboard')
     return render(request, 'accounts/waiting.html')
+
+@login_required
+def upload_photo(request):
+    form = ProfilePhotoForm(request.POST or None, request.FILES or None, instance=request.user)
+    if form.is_valid():
+        user = form.save()
+        profile = getattr(user, 'worker_profile', None)
+        if profile:
+            profile.profile_photo = user.profile_photo
+            profile.save(update_fields=['profile_photo'])
+        return redirect('dashboard')
+    return render(request, 'accounts/upload_photo.html', {'form': form})

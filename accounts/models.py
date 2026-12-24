@@ -20,6 +20,8 @@ class User(AbstractUser):
 
     nid_number = models.CharField(max_length=20, unique=True, null=True, blank=True)
     nid_photo = models.ImageField(upload_to='nid_photos/', null=True, blank=True)
+    profile_photo = models.ImageField(upload_to='profile_photos/', null=True, blank=True)
+    photo_required = models.BooleanField(default=False)
     approval_status = models.CharField(
         max_length=10,
         choices=ApprovalStatus.choices,

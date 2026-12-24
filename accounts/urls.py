@@ -16,4 +16,5 @@ urlpatterns = [
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('', views.dashboard, name='dashboard'),
     path('waiting/', views.waiting, name='waiting'),
+    path('photo/', views.upload_photo, name='upload_photo'),
 ]

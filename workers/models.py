@@ -59,6 +59,10 @@ class WorkerProfile(models.Model):
             self.nid_number = self.user.nid_number
             self.nid_photo = self.user.nid_photo
             self.nid_status = self.NIDStatus.VERIFIED
+            
+        if self._state.adding and self.user.profile_photo:
+            self.profile_photo = self.user.profile_photo
+
         super().save(*args, **kwargs)
 
     def __str__(self):

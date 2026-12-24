@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Add your photo{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Add your profile photo</h2>
+  <p>A clear photo of your face is required to continue.</p>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Upload photo</button>
+  </form>
+</div>
+{% endblock %}
+
+
+

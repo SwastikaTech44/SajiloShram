@@ -19,6 +19,7 @@ class RegisterForm(UserCreationForm):
 
     def save(self, commit=True):
         self.instance.approval_status = User.ApprovalStatus.PENDING
+        self.instance.photo_required = True
         return super().save(commit)
 
     def clean_email(self):
@@ -57,3 +58,21 @@ class RoleLoginForm(AuthenticationForm):
             raise forms.ValidationError(
                 'This account is not registered for the selected role.'
             )
+            
+class ProfilePhotoForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ('profile_photo',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['profile_photo'].required = True
+
+    def clean_profile_photo(self):
+        photo = self.cleaned_data['profile_photo']
+        if photo.size > MAX_PHOTO_MB * 1024 * 1024:
+            raise forms.ValidationError(f'The photo must be smaller than {MAX_PHOTO_MB} MB.')
+        return photo
+
+
+

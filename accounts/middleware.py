@@ -14,4 +14,12 @@ class ApprovalRequiredMiddleware:
             allowed = [reverse('waiting'), reverse('login'), reverse('logout')]
             if request.path not in allowed:
                 return redirect('waiting')
+                
+        if (user.is_authenticated
+                and user.approval_status == 'approved'
+                and user.photo_required
+                and not user.profile_photo):
+            if request.path not in [reverse('upload_photo'), reverse('logout')]:
+                return redirect('upload_photo')
+
         return self.get_response(request)
