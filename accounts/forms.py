@@ -20,6 +20,7 @@ class RegisterForm(UserCreationForm):
     def save(self, commit=True):
         self.instance.approval_status = User.ApprovalStatus.PENDING
         self.instance.photo_required = True
+        self.instance.email_check_required = True
         return super().save(commit)
 
     def clean_email(self):

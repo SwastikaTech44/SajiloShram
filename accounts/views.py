@@ -1,3 +1,4 @@
+from .verification import check_code, send_code
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db.models import Count, Q
@@ -13,7 +14,8 @@ def register(request):
         if form.is_valid():
             user = form.save()
             login(request, user)
-            return redirect('dashboard')
+            send_code(user)
+            return redirect('verify_email')
     else:
         form = RegisterForm()
     return render(request, 'accounts/register.html', {'form': form})
@@ -52,3 +54,23 @@ def upload_photo(request):
             profile.save(update_fields=['profile_photo'])
         return redirect('dashboard')
     return render(request, 'accounts/upload_photo.html', {'form': form})
+
+@login_required
+def verify_email(request):
+    user = request.user
+    if not user.email_check_required:
+        return redirect('dashboard')
+    message = ''
+    if request.method == 'POST':
+        if 'resend' in request.POST:
+            sent = send_code(user)
+            message = 'New code sent.' if sent else 'Please wait a minute.'
+        elif check_code(user, request.POST.get('code', '').strip()):
+            return redirect('dashboard')
+        else:
+            message = 'Wrong or expired code.'
+    return render(request, 'accounts/verify_email.html', {'message': message})
+
+
+
+

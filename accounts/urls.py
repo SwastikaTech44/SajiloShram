@@ -17,4 +17,5 @@ urlpatterns = [
     path('', views.dashboard, name='dashboard'),
     path('waiting/', views.waiting, name='waiting'),
     path('photo/', views.upload_photo, name='upload_photo'),
+    path('verify-email/', views.verify_email, name='verify_email'),
 ]

@@ -31,7 +31,7 @@ class CustomUserAdmin(UserAdmin):
     def approve_users(self, request, queryset):
         count = 0
         for user in queryset.exclude(approval_status=User.ApprovalStatus.APPROVED):
-            if user.nid_number and user.nid_photo:
+            if user.nid_number and user.nid_photo and not user.email_check_required:
                 user.approval_status = User.ApprovalStatus.APPROVED
                 user.save(update_fields=['approval_status'])
                 send_mail(

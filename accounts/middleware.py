@@ -8,18 +8,14 @@ class ApprovalRequiredMiddleware:
 
     def __call__(self, request):
         user = request.user
-        if (user.is_authenticated
-                and not user.is_staff
-                and user.approval_status != 'approved'):
-            allowed = [reverse('waiting'), reverse('login'), reverse('logout')]
-            if request.path not in allowed:
-                return redirect('waiting')
-                
-        if (user.is_authenticated
-                and user.approval_status == 'approved'
-                and user.photo_required
-                and not user.profile_photo):
-            if request.path not in [reverse('upload_photo'), reverse('logout')]:
-                return redirect('upload_photo')
-
+        target = None
+        if user.is_authenticated and not user.is_staff:
+            if user.email_check_required:
+                target = 'verify_email'
+            elif user.approval_status != 'approved':
+                target = 'waiting'
+            elif user.photo_required and not user.profile_photo:
+                target = 'upload_photo'
+        if target and request.path not in [reverse(target), reverse('login'), reverse('logout')]:
+            return redirect(target)
         return self.get_response(request)

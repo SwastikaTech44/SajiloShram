@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Verify email{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Verify your email</h2>
+  <p>Enter the 6-digit code sent to {{ user.email }}.</p>
+  <p>{{ message }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <input type="text" name="code" maxlength="6" inputmode="numeric">
+    <button class="btn" type="submit" name="verify">Verify</button>
+    <button class="btn" type="submit" name="resend">Send a new code</button>
+  </form>
+</div>
+{% endblock %}
