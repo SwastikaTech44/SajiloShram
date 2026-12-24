@@ -51,6 +51,16 @@ class WorkerProfile(models.Model):
     nid_status = models.CharField(max_length=10, choices=NIDStatus.choices, default=NIDStatus.PENDING)
     created_at = models.DateTimeField(auto_now_add=True)
 
+    def save(self, *args, **kwargs):
+        if (self._state.adding
+                and self.user.approval_status == 'approved'
+                and self.user.nid_number
+                and self.user.nid_photo):
+            self.nid_number = self.user.nid_number
+            self.nid_photo = self.user.nid_photo
+            self.nid_status = self.NIDStatus.VERIFIED
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return f"Profile of {self.user.username}"
 
