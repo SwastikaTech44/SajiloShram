@@ -92,7 +92,7 @@
         <div><span class="name">{{ w.user.username }}</span> <span class="verified">✓ Verified</span></div>
         <p>{% for sk in w.skills.all %}{{ sk.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
         {% if w.municipality %}<p class="muted">{{ w.municipality }}</p>{% endif %}
-        <p><strong>Rs. {{ w.daily_rate }}</strong> per day</p>
+        <p>{% if w.min_wage %}<strong>Rs. {{ w.min_wage }} to {{ w.max_wage }}</strong> per job{% else %}Wage not set{% endif %}</p>
         {% with summary=w.rating_summary %}
           <p class="muted">{% if summary.count %}★ {{ summary.average|floatformat:1 }}/5 ({{ summary.count }} review{{ summary.count|pluralize }}){% else %}New on SajiloShram{% endif %}</p>
         {% endwith %}

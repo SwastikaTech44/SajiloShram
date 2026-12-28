@@ -20,9 +20,9 @@ class WorkerFilter(django_filters.FilterSet):
         empty_label='Any skill',
     )
     max_rate = django_filters.NumberFilter(
-        field_name='daily_rate',
+        field_name='min_wage',
         lookup_expr='lte',
-        label='Max daily rate (Rs.)',
+        label='Your budget for the job (Rs.)',
     )
 
     verified_only = django_filters.BooleanFilter(

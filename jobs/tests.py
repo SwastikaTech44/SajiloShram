@@ -149,13 +149,15 @@ class AgreementTests(TestCase):
         self.job = make_job(self.employer, self.worker)
 
     def _form(self, start):
+        if not hasattr(self.worker, "worker_profile"):
+            make_worker_profile(self.worker)
         return HireRequestForm({
             "description": "Paint two rooms",
             "agreed_wage": 2000,
             "start_date": start.isoformat(),
             "work_location": "Waling-7",
             "terms": "",
-        })
+        }, worker=self.worker)
 
     def test_accepting_records_the_time(self):
         self.assertIsNone(self.job.accepted_at)

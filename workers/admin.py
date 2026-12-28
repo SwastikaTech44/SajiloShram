@@ -15,7 +15,7 @@ class MunicipalityAdmin(admin.ModelAdmin):
 
 @admin.register(WorkerProfile)
 class WorkerProfileAdmin(admin.ModelAdmin):
-    list_display = ("user", "municipality", "ward_no", "daily_rate", "nid_status", "masked_nid")
+    list_display = ("user", "municipality", "ward_no", "min_wage", "max_wage", "nid_status", "masked_nid")
     list_filter = ("nid_status",)
     search_fields = ("user__username",)
     readonly_fields = ("nid_photo_preview",)

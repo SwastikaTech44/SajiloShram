@@ -15,7 +15,7 @@
       <span style="background:#EDF2F7; color:#4A5568; font-weight:bold; padding:2px 10px; border-radius:999px;">● Not available right now</span>
     {% endif %}
   </p>
-  <p>Daily rate: Rs. {{ worker.daily_rate }}</p>
+  <p>Wage per job: {% if worker.min_wage %}Rs. {{ worker.min_wage }} to Rs. {{ worker.max_wage }}{% else %}Not set{% endif %}</p></p>
   {% if worker.municipality %}<p>Location: {{ worker.municipality }}, Ward {{ worker.ward_no }}</p>{% endif %}
   
   <p>Skills: {% for skill in worker.skills.all %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>

@@ -31,7 +31,7 @@ def worker_list(request):
         WorkerProfile.objects
         .select_related('user', 'municipality__district')
         .prefetch_related('skills')
-        .order_by('daily_rate')
+        .order_by('min_wage')
     )
     worker_filter = WorkerFilter(request.GET, queryset=base)
     return render(request, 'workers/worker_list.html', {

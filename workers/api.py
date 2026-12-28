@@ -14,5 +14,5 @@ class WorkerViewSet(viewsets.ReadOnlyModelViewSet):
         WorkerProfile.objects
         .select_related('user', 'municipality__district')
         .prefetch_related('skills')
-        .order_by('daily_rate', 'id')
+        .order_by('min_wage', 'id')
     )

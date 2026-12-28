@@ -22,7 +22,7 @@ def make_user(username, role):
 
 
 def make_worker_profile(user, **extra):
-    values = {"daily_rate": 1000, "ward_no": 1}
+    values = {"daily_rate": 1000, "ward_no": 1, "min_wage": 1, "max_wage": 100000}
     values.update(extra)
     return WorkerProfile.objects.create(user=user, **values)
 

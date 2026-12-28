@@ -13,7 +13,7 @@ class WorkerSerializer(serializers.ModelSerializer):
     class Meta:
         model = WorkerProfile
         fields = [
-            'id', 'username', 'daily_rate', 'municipality', 'ward_no',
+            'id', 'username', 'daily_rate', 'min_wage', 'max_wage', 'municipality', 'ward_no',
             'skills', 'is_available', 'verified', 'rating',
         ]
 

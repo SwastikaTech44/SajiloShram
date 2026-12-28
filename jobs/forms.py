@@ -10,7 +10,16 @@ AGREEMENT_LABELS = {
     "start_date": "Start date",
     "work_location": "Work location",
     "terms": "Extra terms (optional)",
+    "agreed_wage": "Total wage for the job (Rs.)",
 }
+
+def check_wage(worker, wage):
+    profile = getattr(worker, "worker_profile", None)
+    if not profile or not profile.min_wage or not profile.max_wage:
+        raise forms.ValidationError("This worker has not set a wage range yet.")
+    if not profile.min_wage <= wage <= profile.max_wage:
+        raise forms.ValidationError(
+            f"Enter an amount from Rs. {profile.min_wage} to Rs. {profile.max_wage}.")
 
 class AgreementFieldsMixin:
     def __init__(self, *args, **kwargs):
@@ -35,12 +44,31 @@ class JobForm(AgreementFieldsMixin, forms.ModelForm):
         super().__init__(*args, **kwargs)
         self.fields['worker'].queryset = self.fields['worker'].queryset.filter(role='worker')
 
+    def clean(self):
+        data = super().clean()
+        worker, wage = data.get("worker"), data.get("agreed_wage")
+        if worker and wage is not None:
+            try:
+                check_wage(worker, wage)
+            except forms.ValidationError as error:
+                self.add_error("agreed_wage", error)
+        return data
+
 class HireRequestForm(AgreementFieldsMixin, forms.ModelForm):
     class Meta:
         model = Job
         fields = ["description", "agreed_wage", "start_date", "work_location", "terms"]
         widgets = AGREEMENT_WIDGETS
         labels = AGREEMENT_LABELS
+
+    def __init__(self, *args, worker=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.worker = worker
+
+    def clean_agreed_wage(self):
+        wage = self.cleaned_data["agreed_wage"]
+        check_wage(self.worker, wage)
+        return wage
         
 class ReviewForm(forms.ModelForm):
     rating = forms.TypedChoiceField(

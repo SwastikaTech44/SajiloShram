@@ -72,7 +72,7 @@ def request_hire(request, worker_pk):
     profile = get_object_or_404(WorkerProfile, pk=worker_pk)
 
     if request.method == 'POST':
-        form = HireRequestForm(request.POST)
+        form = HireRequestForm(request.POST, worker=profile.user)
         if form.is_valid():
             job = form.save(commit=False)
             job.employer = request.user
@@ -81,7 +81,7 @@ def request_hire(request, worker_pk):
             messages.success(request, 'Hire request sent.')
             return redirect('job_list')
     else:
-        form = HireRequestForm()
+        form = HireRequestForm(worker=profile.user)
 
     return render(request, 'jobs/hire_request.html', {'form': form, 'profile': profile})
 

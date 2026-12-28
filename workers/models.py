@@ -39,6 +39,10 @@ class WorkerProfile(models.Model):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='worker_profile')
     skills = models.ManyToManyField(Skill, related_name='workers')
     daily_rate = models.PositiveIntegerField(help_text='Daily wage in NPR')
+    min_wage = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1)])
+    max_wage = models.PositiveIntegerField(
+        null=True, blank=True, validators=[MinValueValidator(1)])
     municipality = models.ForeignKey(Municipality, on_delete=models.SET_NULL, null=True)
     ward_no = models.PositiveSmallIntegerField(
         validators=[MinValueValidator(1), MaxValueValidator(33)]
