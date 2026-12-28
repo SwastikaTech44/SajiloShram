@@ -70,10 +70,16 @@
 
   <p><a href="{% url 'job_list' %}">← Back to my jobs</a></p>
 </div>
-{% if user == job.worker and job.employer.bio %}
-  <div class="card">
-    <h3>About the employer</h3>
-    <p>{{ job.employer.bio }}</p>
-  </div>
+{% if user == job.worker %}
+  {% if job.employer.profile_photo or job.employer.bio %}
+    <div class="card">
+      <h3>About the employer</h3>
+      {% if job.employer.profile_photo %}
+        <img src="{{ job.employer.profile_photo.url }}" alt="Photo of {{ job.employer.username }}"
+             style="width:100px; height:100px; object-fit:cover; border-radius:50%;">
+      {% endif %}
+      <p>{{ job.employer.bio }}</p>
+    </div>
+  {% endif %}
 {% endif %}
 {% endblock %}

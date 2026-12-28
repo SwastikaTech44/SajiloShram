@@ -41,6 +41,8 @@
 <div class="dash-hero">
   {% if user.role == 'worker' and user.worker_profile.profile_photo %}
     <img class="dash-avatar" src="{{ user.worker_profile.profile_photo.url }}" alt="Your photo">
+  {% elif user.role == 'employer' and user.profile_photo %}
+    <img class="dash-avatar" src="{{ user.profile_photo.url }}" alt="Your photo">
   {% else %}
     <div class="dash-initial">{{ user.username|slice:":1"|upper }}</div>
   {% endif %}
@@ -61,6 +63,7 @@
       {% endif %}
     {% else %}
       <p>Find a trusted worker near you. Your payment stays protected until the work is done.</p>
+      {% if user.bio %}<p><em>{{ user.bio }}</em></p>{% endif %}
       <a class="dash-cta" href="{% url 'worker_list' %}">Find workers</a>
     {% endif %}
   </div>
