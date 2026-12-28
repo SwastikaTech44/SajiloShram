@@ -1,5 +1,5 @@
 import uuid
-
+from django.conf import settings
 from django.db import transaction
 
 from jobs.models import Job
@@ -104,16 +104,20 @@ def confirm_and_release(job_id, employer):
         wallet, created = Wallet.objects.select_for_update().get_or_create(
             user=job.worker
         )
-        wallet.balance += deposit.amount
+        fee = deposit.amount * settings.SERVICE_FEE_PERCENT // 100
+        payout = deposit.amount - fee
+
+        wallet.balance += payout
         wallet.save(update_fields=["balance", "updated_at"])
 
         Transaction.objects.create(
             job=job,
-            amount=deposit.amount,
+            amount=payout,
+            service_fee=fee,
             transaction_type=Transaction.TransactionType.RELEASE,
             status=Transaction.Status.COMPLETED,
             gateway_reference=f"WALLET-{uuid.uuid4().hex[:12].upper()}",
         )
 
         job.move_to(Job.Status.COMPLETED)
-        return deposit.amount
+        return payout

@@ -25,6 +25,7 @@ class Transaction(models.Model):
 
     job = models.ForeignKey(Job, on_delete=models.CASCADE, related_name='transactions')
     amount = models.PositiveIntegerField(help_text='Amount in NPR')
+    service_fee = models.PositiveIntegerField(default=0, help_text='Platform fee in NPR')
     transaction_type = models.CharField(max_length=10, choices=TransactionType.choices)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     gateway_reference = models.CharField(max_length=100, blank=True, help_text='eSewa/Khalti transaction ID')

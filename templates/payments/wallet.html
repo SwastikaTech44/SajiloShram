@@ -14,6 +14,7 @@
           <th style="padding:8px;">Date</th>
           <th style="padding:8px;">Job</th>
           <th style="padding:8px;">Employer</th>
+          <th style="padding:8px; text-align:right;">Fee (10%)</th>
           <th style="padding:8px; text-align:right;">Amount</th>
         </tr>
         {% for payment in payments %}
@@ -21,6 +22,7 @@
             <td style="padding:8px;">{{ payment.created_at|date:"j M Y" }}</td>
             <td style="padding:8px;"><a href="{% url 'job_detail' payment.job_id %}">{{ payment.job.description|truncatechars:40 }}</a></td>
             <td style="padding:8px;">{{ payment.job.employer.username }}</td>
+            <td style="padding:8px; text-align:right;">Rs. {{ payment.service_fee }}</td>
             <td style="padding:8px; text-align:right;"><strong>Rs. {{ payment.amount }}</strong></td>
           </tr>
         {% endfor %}

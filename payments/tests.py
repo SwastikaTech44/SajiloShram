@@ -98,8 +98,8 @@ class ReleaseTests(TestCase):
         releases = Transaction.objects.filter(
             job=self.job, transaction_type=Transaction.TransactionType.RELEASE
         )
-        self.assertEqual(amount, 4000)
-        self.assertEqual(wallet.balance, 4000)
+        self.assertEqual(amount, 3600)
+        self.assertEqual(wallet.balance, 3600)
         self.assertEqual(self.job.status, Job.Status.COMPLETED)
         self.assertEqual(releases.count(), 1)
 
@@ -124,7 +124,7 @@ class ReleaseTests(TestCase):
         releases = Transaction.objects.filter(
             job=self.job, transaction_type=Transaction.TransactionType.RELEASE
         )
-        self.assertEqual(wallet.balance, 4000)
+        self.assertEqual(wallet.balance, 3600)
         self.assertEqual(releases.count(), 1)
 
     def test_failure_midway_rolls_everything_back(self):
