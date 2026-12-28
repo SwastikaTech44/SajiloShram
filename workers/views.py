@@ -11,6 +11,8 @@ from .models import WorkerProfile
 
 @login_required
 def edit_profile(request):
+    if request.user.role != 'worker':
+        return redirect('upload_photo')
     profile, created = WorkerProfile.objects.get_or_create(
         user=request.user,
         defaults={'daily_rate': 0, 'ward_no': 1}

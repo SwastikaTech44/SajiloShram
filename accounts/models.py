@@ -22,6 +22,7 @@ class User(AbstractUser):
     nid_photo = models.ImageField(upload_to='nid_photos/', null=True, blank=True)
     profile_photo = models.ImageField(upload_to='profile_photos/', null=True, blank=True)
     photo_required = models.BooleanField(default=False)
+    bio = models.TextField(max_length=300, blank=True)
     email_check_required = models.BooleanField(default=False)
     email_code = models.CharField(max_length=128, blank=True)
     email_code_expires = models.DateTimeField(null=True, blank=True)

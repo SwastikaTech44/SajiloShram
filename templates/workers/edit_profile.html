@@ -3,6 +3,15 @@
 {% block content %}
 <div class="card">
   <h2>Edit my profile</h2>
+  {% if not user.worker_profile.min_wage %}
+    <p><strong>Set your lowest and highest job amounts. Employers cannot hire you without them.</strong></p>
+  {% endif %}
+    {% if form.instance.profile_photo %}
+    <p>Your current photo:</p>
+    <img src="{{ form.instance.profile_photo.url }}" alt="Your profile photo"
+         style="width:100px; height:100px; object-fit:cover; border-radius:50%;">
+    <p><small>Choose a file only if you want to change it.</small></p>
+  {% endif %}
   <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}

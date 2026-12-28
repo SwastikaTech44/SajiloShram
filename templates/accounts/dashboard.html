@@ -1,6 +1,15 @@
 {% extends 'base.html' %}
 {% block title %}Dashboard{% endblock %}
 {% block content %}
+{% if user.role == 'employer' %}
+  <p><a href="{% url 'upload_photo' %}">Edit profile photo and bio</a></p>
+{% endif %}
+{% if user.role == 'worker' and not user.worker_profile.min_wage %}
+  <div class="card">
+    <p><strong>Employers cannot hire you yet.</strong>
+    <a href="{% url 'edit_profile' %}">Add your wage range</a>.</p>
+  </div>
+{% endif %}
 <style>
   .dash-hero { background: linear-gradient(135deg, #1A365D 0%, #12253F 100%); color: #fff; border-radius: 12px; border-top: 4px solid #ED8936; padding: 28px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
   .dash-hero h2 { color: #fff; margin: 0 0 6px; font-size: 28px; }

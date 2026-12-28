@@ -3,11 +3,15 @@
 {% block content %}
 <div class="card">
   <h2>Add your profile photo</h2>
+  {% if user.profile_photo %}
+    <img src="{{ user.profile_photo.url }}" alt="Your current photo"
+         style="width:100px; height:100px; object-fit:cover; border-radius:50%;">
+  {% endif %}
   <p>A clear photo of your face is required to continue.</p>
   <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
-    <button class="btn" type="submit">Upload photo</button>
+    <button class="btn" type="submit">Save</button>
   </form>
 </div>
 {% endblock %}

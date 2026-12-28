@@ -63,17 +63,18 @@ class RoleLoginForm(AuthenticationForm):
 class ProfilePhotoForm(forms.ModelForm):
     class Meta:
         model = User
-        fields = ('profile_photo',)
+        fields = ('profile_photo', 'bio')
+        labels = {'bio': 'About you (optional)'}
+        widgets = {'profile_photo': forms.FileInput(attrs={'accept': 'image/*'})}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['profile_photo'].required = True
+        self.fields['profile_photo'].required = self.instance.photo_required
+        if self.instance.role != User.Role.EMPLOYER:
+            del self.fields['bio']
 
     def clean_profile_photo(self):
-        photo = self.cleaned_data['profile_photo']
-        if photo.size > MAX_PHOTO_MB * 1024 * 1024:
+        photo = self.cleaned_data.get('profile_photo')
+        if photo and photo.size > MAX_PHOTO_MB * 1024 * 1024:
             raise forms.ValidationError(f'The photo must be smaller than {MAX_PHOTO_MB} MB.')
         return photo
-
-
-
