@@ -182,4 +182,16 @@ REST_FRAMEWORK = {
 }
 
 if 'test' in sys.argv:
-    PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']    
+    PASSWORD_HASHERS = ['django.contrib.auth.hashers.MD5PasswordHasher']
+    
+# Use Cloudinary only if a key exists and we aren't running tests
+if os.getenv('CLOUDINARY_URL') and 'test' not in sys.argv:
+    # STORAGES tells Django where to keep files
+    STORAGES = {
+        # "default" handles uploads: our new class
+        'default': {'BACKEND': 'config.storage.CloudinaryStorage'},
+        # CSS and JavaScript stay as before
+        'staticfiles': {
+            'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage',
+        },
+    }    
