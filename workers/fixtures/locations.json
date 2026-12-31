@@ -1,0 +1,514 @@
+[
+{
+  "model": "workers.district",
+  "pk": 1,
+  "fields": {
+    "name": "Kaski"
+  }
+},
+{
+  "model": "workers.district",
+  "pk": 2,
+  "fields": {
+    "name": "Syangja"
+  }
+},
+{
+  "model": "workers.district",
+  "pk": 3,
+  "fields": {
+    "name": "Baglung"
+  }
+},
+{
+  "model": "workers.district",
+  "pk": 4,
+  "fields": {
+    "name": "Parbat"
+  }
+},
+{
+  "model": "workers.district",
+  "pk": 5,
+  "fields": {
+    "name": "Lalitpur"
+  }
+},
+{
+  "model": "workers.district",
+  "pk": 6,
+  "fields": {
+    "name": "Bhaktapur"
+  }
+},
+{
+  "model": "workers.district",
+  "pk": 7,
+  "fields": {
+    "name": "Chitwan"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 1,
+  "fields": {
+    "district": 1,
+    "name": "Pokhara Metropolitan City"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 2,
+  "fields": {
+    "district": 1,
+    "name": "Annapurna Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 3,
+  "fields": {
+    "district": 1,
+    "name": "Machhapuchchhre Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 4,
+  "fields": {
+    "district": 1,
+    "name": "Madi Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 5,
+  "fields": {
+    "district": 1,
+    "name": "Rupa Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 6,
+  "fields": {
+    "district": 2,
+    "name": "Galyang Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 7,
+  "fields": {
+    "district": 2,
+    "name": "Chapakot Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 8,
+  "fields": {
+    "district": 2,
+    "name": "Putalibazar Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 9,
+  "fields": {
+    "district": 2,
+    "name": "Bhirkot Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 10,
+  "fields": {
+    "district": 2,
+    "name": "Waling Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 11,
+  "fields": {
+    "district": 2,
+    "name": "Arjun Chaupari Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 12,
+  "fields": {
+    "district": 2,
+    "name": "Aandhikhola Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 13,
+  "fields": {
+    "district": 2,
+    "name": "Kaligandaki Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 14,
+  "fields": {
+    "district": 2,
+    "name": "Phedikhola Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 15,
+  "fields": {
+    "district": 2,
+    "name": "Harinas Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 16,
+  "fields": {
+    "district": 2,
+    "name": "Biruwa Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 17,
+  "fields": {
+    "district": 3,
+    "name": "Baglung Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 18,
+  "fields": {
+    "district": 3,
+    "name": "Dhorpatan Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 19,
+  "fields": {
+    "district": 3,
+    "name": "Galkot Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 20,
+  "fields": {
+    "district": 3,
+    "name": "Jaimuni Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 21,
+  "fields": {
+    "district": 3,
+    "name": "Bareng Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 22,
+  "fields": {
+    "district": 3,
+    "name": "Khathekhola Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 23,
+  "fields": {
+    "district": 3,
+    "name": "Taman Khola Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 24,
+  "fields": {
+    "district": 3,
+    "name": "Tara Khola Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 25,
+  "fields": {
+    "district": 3,
+    "name": "Nisikhola Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 26,
+  "fields": {
+    "district": 3,
+    "name": "Badigad Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 27,
+  "fields": {
+    "district": 4,
+    "name": "Kushma Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 28,
+  "fields": {
+    "district": 4,
+    "name": "Phalebas Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 29,
+  "fields": {
+    "district": 4,
+    "name": "Jaljala Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 30,
+  "fields": {
+    "district": 4,
+    "name": "Paiyun Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 31,
+  "fields": {
+    "district": 4,
+    "name": "Mahashila Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 32,
+  "fields": {
+    "district": 4,
+    "name": "Modi Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 33,
+  "fields": {
+    "district": 4,
+    "name": "Bihadi Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 34,
+  "fields": {
+    "district": 5,
+    "name": "Lalitpur Metropolitan City"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 35,
+  "fields": {
+    "district": 5,
+    "name": "Godawari Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 36,
+  "fields": {
+    "district": 5,
+    "name": "Mahalaxmi Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 37,
+  "fields": {
+    "district": 5,
+    "name": "Konjyosom Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 38,
+  "fields": {
+    "district": 5,
+    "name": "Bagmati Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 39,
+  "fields": {
+    "district": 5,
+    "name": "Mahankal Rural Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 40,
+  "fields": {
+    "district": 6,
+    "name": "Bhaktapur Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 41,
+  "fields": {
+    "district": 6,
+    "name": "Changunarayan Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 42,
+  "fields": {
+    "district": 6,
+    "name": "Madhyapur Thimi Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 43,
+  "fields": {
+    "district": 6,
+    "name": "Suryabinayak Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 44,
+  "fields": {
+    "district": 7,
+    "name": "Bharatpur Metropolitan City"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 45,
+  "fields": {
+    "district": 7,
+    "name": "Kalika Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 46,
+  "fields": {
+    "district": 7,
+    "name": "Khairahani Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 47,
+  "fields": {
+    "district": 7,
+    "name": "Madi Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 48,
+  "fields": {
+    "district": 7,
+    "name": "Ratnanagar Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 49,
+  "fields": {
+    "district": 7,
+    "name": "Rapti Municipality"
+  }
+},
+{
+  "model": "workers.municipality",
+  "pk": 50,
+  "fields": {
+    "district": 7,
+    "name": "Ichchhakamana Rural Municipality"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 1,
+  "fields": {
+    "name": "Mason"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 2,
+  "fields": {
+    "name": "Painter"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 3,
+  "fields": {
+    "name": "Carpenter"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 4,
+  "fields": {
+    "name": "Plumber"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 5,
+  "fields": {
+    "name": "Electrician"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 6,
+  "fields": {
+    "name": "Farm Laborer"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 7,
+  "fields": {
+    "name": "Harvester"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 8,
+  "fields": {
+    "name": "Driver"
+  }
+},
+{
+  "model": "workers.skill",
+  "pk": 9,
+  "fields": {
+    "name": "Construction Helper"
+  }
+}
+]
